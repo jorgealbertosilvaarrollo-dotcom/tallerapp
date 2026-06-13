@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - TallerApp</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body class="login-body">
+  <div class="login-box">
+    <div style="font-size:3rem;text-align:center;">🔧</div>
+    <h1 style="text-align:center;margin-bottom:0.5rem;">TallerApp</h1>
+    <p style="text-align:center;color:#666;margin-bottom:2rem;">Gestión inteligente para tu taller</p>
+    <% if (typeof error !== 'undefined' && error) { %>
+      <div class="alert alert-error"><%= error %></div>
+    <% } %>
+    <form method="POST" action="/login">
+      <div class="form-group">
+        <label for="pin">PIN de acceso</label>
+        <input type="password" id="pin" name="pin" placeholder="Ingresa tu PIN" required autofocus>
+      </div>
+      <button type="submit" class="btn btn-primary" style="width:100%;">Entrar</button>
+    </form>
+    <p style="text-align:center;color:#999;font-size:0.85rem;margin-top:1.5rem;">PIN por defecto: 1234</p>
+  </div>
+</body>
+</html>

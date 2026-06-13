@@ -1,0 +1,55 @@
+<%- include('../partials/header') %>
+<div class="page-header">
+  <h1><%= typeof vehiculo !== 'undefined' && vehiculo ? 'Editar Vehiculo' : 'Nuevo Vehiculo' %></h1>
+  <a href="/vehiculos" class="btn btn-outline">Volver</a>
+</div>
+
+<div class="card">
+  <div class="card-body">
+    <% var actionUrl = (typeof vehiculo !== 'undefined' && vehiculo) ? '/vehiculos/' + vehiculo.id : '/vehiculos'; %>
+    <form method="POST" action="<%= actionUrl %>">
+      <div class="form-group">
+        <label for="cliente_id">Cliente *</label>
+        <select id="cliente_id" name="cliente_id" required>
+          <option value="">Seleccionar cliente...</option>
+          <% clientes.forEach(function(c) { %>
+          <option value="<%= c.id %>" <%= String(selectedCliente) === String(c.id) ? 'selected' : '' %>><%= c.nombre %></option>
+          <% }) %>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="placa">Placa *</label>
+        <input type="text" id="placa" name="placa" required value="<%= (typeof vehiculo !== 'undefined' && vehiculo) ? vehiculo.placa : '' %>" placeholder="ABC-123" style="text-transform:uppercase;">
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="marca">Marca</label>
+          <input type="text" id="marca" name="marca" value="<%= (typeof vehiculo !== 'undefined' && vehiculo) ? vehiculo.marca : '' %>" placeholder="Toyota, Nissan, etc.">
+        </div>
+        <div class="form-group">
+          <label for="modelo">Modelo</label>
+          <input type="text" id="modelo" name="modelo" value="<%= (typeof vehiculo !== 'undefined' && vehiculo) ? vehiculo.modelo : '' %>" placeholder="Corolla, Versa, etc.">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="ano">Ano</label>
+          <input type="number" id="ano" name="año" value="<%= (typeof vehiculo !== 'undefined' && vehiculo) ? vehiculo.año : '' %>" placeholder="2020">
+        </div>
+        <div class="form-group">
+          <label for="kilometraje_actual">Kilometraje actual</label>
+          <input type="number" id="kilometraje_actual" name="kilometraje_actual" value="<%= (typeof vehiculo !== 'undefined' && vehiculo) ? vehiculo.kilometraje_actual : '' %>">
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="notas">Notas</label>
+        <textarea id="notas" name="notas" rows="3"><%= (typeof vehiculo !== 'undefined' && vehiculo) ? vehiculo.notas : '' %></textarea>
+      </div>
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary"><%= (typeof vehiculo !== 'undefined' && vehiculo) ? 'Guardar cambios' : 'Registrar Vehiculo' %></button>
+        <a href="/vehiculos" class="btn btn-outline">Cancelar</a>
+      </div>
+    </form>
+  </div>
+</div>
+<%- include('../partials/footer') %>

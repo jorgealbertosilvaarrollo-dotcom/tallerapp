@@ -1,0 +1,13 @@
+{
+  "name": "TallerApp - Gestion de Talleres",
+  "short_name": "TallerApp",
+  "description": "Gestion inteligente para talleres mecanicos",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#1e3a5f",
+  "theme_color": "#2563eb",
+  "orientation": "portrait-primary",
+  "icons": [
+    { "src": "/icons/icon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}

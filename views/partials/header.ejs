@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#2563eb">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="TallerApp">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/icons/icon.svg">
+  <title><%= typeof title !== 'undefined' ? title + ' - ' : '' %><%= typeof taller !== 'undefined' && taller ? taller.nombre : 'Mi Taller' %></title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="/" class="nav-brand">&#128295; <span id="tallerName"><%= typeof taller !== 'undefined' && taller ? taller.nombre : 'Mi Taller' %></span></a>
+      <button class="nav-toggle" onclick="document.querySelector('.nav-links').classList.toggle('show')">&#9776;</button>
+      <div class="nav-links">
+        <a href="/" class="<%= path === '/' ? 'active' : '' %>">Dashboard</a>
+        <a href="/ordenes" class="<%= (typeof path !== 'undefined' && path && path.startsWith('/ordenes')) ? 'active' : '' %>">Ordenes</a>
+        <a href="/clientes" class="<%= (typeof path !== 'undefined' && path && path.startsWith('/clientes')) ? 'active' : '' %>">Clientes</a>
+        <a href="/vehiculos" class="<%= (typeof path !== 'undefined' && path && path.startsWith('/vehiculos')) ? 'active' : '' %>">Vehiculos</a>
+        <a href="/recordatorios" class="<%= (typeof path !== 'undefined' && path && path.startsWith('/recordatorios')) ? 'active' : '' %>">Recordatorios</a>
+        <a href="/logout" style="color:#ef4444;">Salir</a>
+      </div>
+    </div>
+  </nav>
+  <main class="container">

@@ -1,0 +1,116 @@
+<%- include('../partials/header') %>
+<div class="page-header">
+  <h1><%= vehiculo.placa %></h1>
+  <div class="header-actions">
+    <a href="/vehiculos/<%= vehiculo.id %>/editar" class="btn btn-outline">Editar</a>
+    <a href="/ordenes/nueva?vehiculo_id=<%= vehiculo.id %>" class="btn btn-primary">+ Nueva Orden</a>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-body">
+    <div class="detail-grid">
+      <div><strong>Cliente:</strong> <a href="/clientes/<%= vehiculo.cliente_id %>"><%= vehiculo.cliente_nombre %></a></div>
+      <div><strong>Telefono:</strong> <%= vehiculo.telefono || '-' %></div>
+      <div><strong>Marca:</strong> <%= vehiculo.marca || '-' %></div>
+      <div><strong>Modelo:</strong> <%= vehiculo.modelo || '-' %></div>
+      <div><strong>Ano:</strong> <%= vehiculo.año || '-' %></div>
+      <div><strong>KM Actual:</strong> <%= Number(vehiculo.kilometraje_actual).toLocaleString() %> km</div>
+    </div>
+    <% if (vehiculo.notas) { %><p style="margin-top:1rem;"><strong>Notas:</strong> <%= vehiculo.notas %></p><% } %>
+  </div>
+</div>
+
+<% if (ordenes.length > 0) { %>
+<h2 style="margin-top:2rem;">Ordenes de trabajo</h2>
+<div class="table-responsive" style="margin-top:0.5rem;">
+  <table>
+    <thead><tr><th>#</th><th>Status</th><th>Descripcion</th><th>Total</th><th>Fecha</th><th></th></tr></thead>
+    <tbody>
+      <% ordenes.forEach(function(o) { %>
+      <tr>
+        <td><%= o.id %></td>
+        <td><span class="status status-<%= o.status %>"><%= o.status %></span></td>
+        <td><%= o.descripcion ? o.descripcion.substring(0, 50) + (o.descripcion.length > 50 ? '...' : '') : '-' %></td>
+        <td>$<%= Number(o.total_estimado).toLocaleString() %></td>
+        <td><%= new Date(o.created_at).toLocaleDateString() %></td>
+        <td><a href="/ordenes/<%= o.id %>" class="btn btn-sm">Ver</a></td>
+      </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</div>
+<% } %>
+
+<h2 style="margin-top:2rem;">Historial de servicios</h2>
+<div class="card" style="margin-top:0.5rem;">
+  <div class="card-body">
+    <form id="serviceForm" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;margin-bottom:1.5rem;padding-bottom:1.5rem;border-bottom:1px solid #e5e7eb;">
+      <input type="hidden" name="vehiculo_id" value="<%= vehiculo.id %>">
+      <div class="form-group" style="margin:0;">
+        <label for="tipo_servicio_id">Servicio</label>
+        <select id="tipo_servicio_id" name="tipo_servicio_id">
+          <option value="">Otro (especificar)</option>
+          <% tiposServicio.forEach(function(ts) { %>
+          <option value="<%= ts.id %>"><%= ts.nombre %></option>
+          <% }) %>
+        </select>
+      </div>
+      <div class="form-group" style="margin:0;">
+        <label for="km">KM</label>
+        <input type="number" id="km" name="kilometraje" value="<%= vehiculo.kilometraje_actual %>">
+      </div>
+      <div class="form-group" style="margin:0;">
+        <label for="costo">Costo $</label>
+        <input type="number" id="costo" name="costo" step="0.01">
+      </div>
+      <div class="form-group" style="margin:0;">
+        <label for="notas_s">Notas</label>
+        <input type="text" id="notas_s" name="notas">
+      </div>
+      <div style="display:flex;align-items:flex-end;">
+        <button type="submit" class="btn btn-primary">Registrar servicio</button>
+      </div>
+    </form>
+
+    <% if (historial.length === 0) { %>
+    <p style="color:#666;">Sin historial de servicios</p>
+    <% } else { %>
+    <div class="table-responsive">
+      <table>
+        <thead><tr><th>Fecha</th><th>Servicio</th><th>KM</th><th>Costo</th><th>Notas</th></tr></thead>
+        <tbody>
+          <% historial.forEach(function(h) { %>
+          <tr>
+            <td><%= h.fecha %></td>
+            <td><%= h.servicio_nombre || '-' %></td>
+            <td><%= Number(h.kilometraje).toLocaleString() %></td>
+            <td><%= h.costo ? '$' + Number(h.costo).toLocaleString() : '-' %></td>
+            <td><%= h.notas || '-' %></td>
+          </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+    <% } %>
+  </div>
+</div>
+
+<h2 style="margin-top:2rem;">Estado de mantenimientos</h2>
+<div class="table-responsive" style="margin-top:0.5rem;">
+  <table>
+    <thead><tr><th>Servicio</th><th>Intervalo</th><th>Ultimo KM</th><th>Ultima fecha</th><th>Estado</th></tr></thead>
+    <tbody>
+      <% recordatorios.forEach(function(r) { %>
+      <tr class="<%= r.vencido ? 'row-warning' : '' %>">
+        <td><%= r.servicio %></td>
+        <td><%= r.intervalo_km ? 'Cada ' + Number(r.intervalo_km).toLocaleString() + ' km' : '' %><%= r.intervalo_km && r.intervalo_dias ? ' / ' : '' %><%= r.intervalo_dias ? 'Cada ' + r.intervalo_dias + ' dias' : '' %></td>
+        <td><%= Number(r.ultimo_km_servicio).toLocaleString() %></td>
+        <td><%= r.ultima_fecha_servicio %></td>
+        <td><span class="status <%= r.vencido ? 'status-vencido' : 'status-ok' %>"><%= r.vencido ? 'Requiere servicio' : 'Al dia' %></span></td>
+      </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</div>
+<%- include('../partials/footer') %>

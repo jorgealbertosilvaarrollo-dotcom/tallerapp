@@ -1,0 +1,29 @@
+  </main>
+  <script src="/app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('/sw.js').catch(function() {});
+    }
+  </script>
+  <div id="installPrompt" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#2563eb;color:white;padding:1rem;text-align:center;z-index:999;border-radius:16px 16px 0 0;">
+    <p style="margin-bottom:0.5rem;">Instala TallerApp en tu movil</p>
+    <button onclick="installApp()" style="background:white;color:#2563eb;border:none;padding:0.5rem 2rem;border-radius:8px;font-weight:bold;font-size:1rem;cursor:pointer;">Instalar</button>
+    <button onclick="document.getElementById('installPrompt').style.display='none'" style="background:transparent;color:rgba(255,255,255,0.7);border:none;padding:0.5rem;cursor:pointer;">Ahora no</button>
+  </div>
+  <script>
+    let deferredPrompt;
+    window.addEventListener('beforeinstallprompt', function(e) {
+      e.preventDefault();
+      deferredPrompt = e;
+      document.getElementById('installPrompt').style.display = 'block';
+    });
+    function installApp() {
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+        deferredPrompt.userChoice.then(function() { deferredPrompt = null; });
+      }
+      document.getElementById('installPrompt').style.display = 'none';
+    }
+  </script>
+</body>
+</html>

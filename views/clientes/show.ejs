@@ -1,0 +1,63 @@
+<%- include('../partials/header') %>
+<div class="page-header">
+  <h1><%= cliente.nombre %></h1>
+  <div class="header-actions">
+    <a href="/clientes/<%= cliente.id %>/editar" class="btn btn-outline">Editar</a>
+    <a href="/vehiculos/nuevo?cliente_id=<%= cliente.id %>" class="btn btn-primary">+ Vehiculo</a>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-body">
+    <div class="detail-grid">
+      <div><strong>Telefono:</strong> <%= cliente.telefono || '-' %></div>
+      <div><strong>Email:</strong> <%= cliente.email || '-' %></div>
+      <div><strong>Registrado:</strong> <%= new Date(cliente.created_at).toLocaleDateString() %></div>
+    </div>
+  </div>
+</div>
+
+<h2 style="margin-top:2rem;">Vehiculos (<%= vehiculos.length %>)</h2>
+<% if (vehiculos.length === 0) { %>
+<p style="color:#666;">Sin vehiculos registrados</p>
+<% } else { %>
+<div class="table-responsive" style="margin-top:0.5rem;">
+  <table>
+    <thead><tr><th>Placa</th><th>Marca / Modelo</th><th>Ano</th><th>KM</th><th></th></tr></thead>
+    <tbody>
+      <% vehiculos.forEach(function(v) { %>
+      <tr>
+        <td><strong><%= v.placa %></strong></td>
+        <td><%= v.marca %> <%= v.modelo %></td>
+        <td><%= v.año || '-' %></td>
+        <td><%= Number(v.kilometraje_actual).toLocaleString() %> km</td>
+        <td><a href="/vehiculos/<%= v.id %>" class="btn btn-sm">Ver</a></td>
+      </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</div>
+<% } %>
+
+<h2 style="margin-top:2rem;">Historial de ordenes</h2>
+<% if (ordenes.length === 0) { %>
+<p style="color:#666;">Sin ordenes registradas</p>
+<% } else { %>
+<div class="table-responsive" style="margin-top:0.5rem;">
+  <table>
+    <thead><tr><th>#</th><th>Vehiculo</th><th>Status</th><th>Fecha</th><th>Total</th></tr></thead>
+    <tbody>
+      <% ordenes.forEach(function(o) { %>
+      <tr>
+        <td><%= o.id %></td>
+        <td><%= o.placa %> <%= o.marca %></td>
+        <td><span class="status status-<%= o.status %>"><%= o.status %></span></td>
+        <td><%= new Date(o.created_at).toLocaleDateString() %></td>
+        <td>$<%= Number(o.total_estimado).toLocaleString() %></td>
+      </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</div>
+<% } %>
+<%- include('../partials/footer') %>

@@ -1,0 +1,31 @@
+<%- include('../partials/header') %>
+<div class="page-header">
+  <h1>Clientes</h1>
+  <a href="/clientes/nuevo" class="btn btn-primary">+ Nuevo Cliente</a>
+</div>
+
+<% if (clientes.length === 0) { %>
+<div class="card"><div class="card-body" style="text-align:center;padding:3rem;color:#666;">No hay clientes registrados</div></div>
+<% } else { %>
+<div class="card">
+  <div class="card-body">
+    <div class="table-responsive">
+      <table>
+        <thead><tr><th>Nombre</th><th>Telefono</th><th>Email</th><th>Vehiculos</th><th></th></tr></thead>
+        <tbody>
+          <% clientes.forEach(function(c) { %>
+          <tr>
+            <td><a href="/clientes/<%= c.id %>" class="link"><%= c.nombre %></a></td>
+            <td><%= c.telefono || '-' %></td>
+            <td><%= c.email || '-' %></td>
+            <td><%= c.total_vehiculos %></td>
+            <td><a href="/vehiculos/nuevo?cliente_id=<%= c.id %>" class="btn btn-sm btn-outline">+ Vehiculo</a></td>
+          </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+<% } %>
+<%- include('../partials/footer') %>

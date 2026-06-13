@@ -1,0 +1,83 @@
+<%- include('../partials/header') %>
+<div class="page-header">
+  <h1>Recordatorios de mantenimiento</h1>
+</div>
+
+<% if (vencidos.length > 0) { %>
+<div class="card" style="border-left:4px solid #ef4444;">
+  <div class="card-header"><h2 style="color:#ef4444;">Vencidos (<%= vencidos.length %>)</h2></div>
+  <div class="card-body">
+    <div class="table-responsive">
+      <table>
+        <thead><tr><th>Vehiculo</th><th>Cliente</th><th>Telefono</th><th>Servicio</th><th>KM actual</th><th>KM desde ultimo</th><th>Dias desde ultimo</th></tr></thead>
+        <tbody>
+          <% vencidos.forEach(function(r) { %>
+          <tr class="row-warning">
+            <td><strong><%= r.placa %></strong> <%= r.marca %></td>
+            <td><%= r.cliente_nombre %></td>
+            <td><%= r.telefono || '-' %></td>
+            <td><%= r.servicio %></td>
+            <td><%= Number(r.kilometraje_actual).toLocaleString() %></td>
+            <td><%= Number(r.km_desde_ultimo).toLocaleString() %></td>
+            <td><%= r.dias_desde_ultimo %></td>
+          </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+<% } else { %>
+<div class="card"><div class="card-body" style="text-align:center;padding:2rem;color:#22c55e;">Todos los mantenimientos estan al dia</div></div>
+<% } %>
+
+<% if (proximos.length > 0) { %>
+<div class="card" style="margin-top:1.5rem;border-left:4px solid #f59e0b;">
+  <div class="card-header"><h2 style="color:#f59e0b;">Proximos a vencer (<%= proximos.length %>)</h2></div>
+  <div class="card-body">
+    <div class="table-responsive">
+      <table>
+        <thead><tr><th>Vehiculo</th><th>Cliente</th><th>Telefono</th><th>Servicio</th><th>KM actual</th><th>KM desde ultimo</th><th>Dias desde ultimo</th></tr></thead>
+        <tbody>
+          <% proximos.forEach(function(r) { %>
+          <tr>
+            <td><strong><%= r.placa %></strong> <%= r.marca %></td>
+            <td><%= r.cliente_nombre %></td>
+            <td><%= r.telefono || '-' %></td>
+            <td><%= r.servicio %></td>
+            <td><%= Number(r.kilometraje_actual).toLocaleString() %></td>
+            <td><%= Number(r.km_desde_ultimo).toLocaleString() %></td>
+            <td><%= r.dias_desde_ultimo %></td>
+          </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+<% } %>
+
+<div class="card" style="margin-top:1.5rem;">
+  <div class="card-header"><h2>Configuracion</h2></div>
+  <div class="card-body">
+    <form id="configForm">
+      <div class="form-group">
+        <label for="taller_nombre">Nombre del taller</label>
+        <input type="text" id="taller_nombre" name="taller_nombre" value="<%= config.taller_nombre %>">
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="pin">PIN de acceso</label>
+          <input type="text" id="pin" name="pin" value="<%= config.pin %>">
+        </div>
+        <div class="form-group">
+          <label for="whatsapp_number">Numero WhatsApp (para futuras notificaciones)</label>
+          <input type="text" id="whatsapp_number" name="whatsapp_number" value="<%= config.whatsapp_number || '' %>" placeholder="+521234567890">
+        </div>
+      </div>
+      <button type="submit" class="btn btn-primary">Guardar configuracion</button>
+    </form>
+    <div id="configSuccess" style="display:none;margin-top:1rem;padding:0.75rem;background:#dcfce7;color:#166534;border-radius:8px;">Configuracion guardada</div>
+  </div>
+</div>
+<%- include('../partials/footer') %>

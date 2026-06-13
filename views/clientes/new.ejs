@@ -1,0 +1,30 @@
+<%- include('../partials/header') %>
+<div class="page-header">
+  <h1><%= typeof cliente !== 'undefined' && cliente ? 'Editar Cliente' : 'Nuevo Cliente' %></h1>
+  <a href="/clientes" class="btn btn-outline">Volver</a>
+</div>
+
+<div class="card">
+  <div class="card-body">
+    <% var actionUrl = (typeof cliente !== 'undefined' && cliente) ? '/clientes/' + cliente.id : '/clientes'; %>
+    <form method="POST" action="<%= actionUrl %>">
+      <div class="form-group">
+        <label for="nombre">Nombre *</label>
+        <input type="text" id="nombre" name="nombre" required value="<%= (typeof cliente !== 'undefined' && cliente) ? cliente.nombre : '' %>">
+      </div>
+      <div class="form-group">
+        <label for="telefono">Telefono</label>
+        <input type="text" id="telefono" name="telefono" value="<%= (typeof cliente !== 'undefined' && cliente) ? cliente.telefono : '' %>" placeholder="+52 555 123 4567">
+      </div>
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" value="<%= (typeof cliente !== 'undefined' && cliente) ? cliente.email : '' %>">
+      </div>
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary"><%= (typeof cliente !== 'undefined' && cliente) ? 'Guardar cambios' : 'Crear Cliente' %></button>
+        <a href="/clientes" class="btn btn-outline">Cancelar</a>
+      </div>
+    </form>
+  </div>
+</div>
+<%- include('../partials/footer') %>

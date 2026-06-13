@@ -1,0 +1,92 @@
+<%- include('partials/header') %>
+<div class="page-header">
+  <h1>Dashboard</h1>
+  <div class="header-actions">
+    <a href="/ordenes/nueva" class="btn btn-primary">+ Nueva Orden</a>
+    <a href="/vehiculos/nuevo" class="btn btn-outline">+ Nuevo Vehiculo</a>
+  </div>
+</div>
+
+<div class="stats-grid">
+  <div class="stat-card">
+    <div class="stat-value"><%= totalClientes %></div>
+    <div class="stat-label">Clientes</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-value"><%= totalVehiculos %></div>
+    <div class="stat-label">Vehiculos</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-value"><%= ordenesEsteMes %></div>
+    <div class="stat-label">Ordenes este mes</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-value">$<%= Number(ingresoEsteMes).toLocaleString() %></div>
+    <div class="stat-label">Ingresos del mes</div>
+  </div>
+</div>
+
+<% if (activeOrders.length > 0) { %>
+<div class="card">
+  <div class="card-header">
+    <h2>Ordenes activas</h2>
+    <a href="/ordenes" class="btn btn-sm btn-outline">Ver todas</a>
+  </div>
+  <div class="card-body">
+    <div class="table-responsive">
+      <table>
+        <thead>
+          <tr><th>#</th><th>Vehiculo</th><th>Cliente</th><th>Status</th><th>Ingreso</th><th></th></tr>
+        </thead>
+        <tbody>
+          <% activeOrders.forEach(function(o) { %>
+          <tr>
+            <td><%= o.id %></td>
+            <td><strong><%= o.placa %></strong> <%= o.marca %> <%= o.modelo %></td>
+            <td><%= o.cliente_nombre %></td>
+            <td><span class="status status-<%= o.status %>"><%= o.status %></span></td>
+            <td><%= new Date(o.created_at).toLocaleDateString() %></td>
+            <td><a href="/ordenes/<%= o.id %>" class="btn btn-sm">Abrir</a></td>
+          </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+<% } else { %>
+<div class="card">
+  <div class="card-body" style="text-align:center;padding:3rem;">
+    <p style="font-size:1.2rem;color:#666;">No hay ordenes activas</p>
+    <a href="/ordenes/nueva" class="btn btn-primary" style="margin-top:1rem;">Crear primera orden</a>
+  </div>
+</div>
+<% } %>
+
+<% if (recordatorios.length > 0) { %>
+<div class="card" style="margin-top:1.5rem;">
+  <div class="card-header">
+    <h2>Recordatorios de mantenimiento</h2>
+    <a href="/recordatorios" class="btn btn-sm btn-outline">Ver todos</a>
+  </div>
+  <div class="card-body">
+    <div class="table-responsive">
+      <table>
+        <thead><tr><th>Vehiculo</th><th>Cliente</th><th>Servicio</th><th>Estado</th><th>Contacto</th></tr></thead>
+        <tbody>
+          <% recordatorios.slice(0, 10).forEach(function(r) { %>
+          <tr class="<%= r.vencido ? 'row-warning' : '' %>">
+            <td><strong><%= r.placa %></strong> <%= r.marca %></td>
+            <td><%= r.cliente_nombre %></td>
+            <td><%= r.servicio %></td>
+            <td><span class="status <%= r.vencido ? 'status-vencido' : 'status-proximo' %>"><%= r.vencido ? 'Vencido' : 'Proximo' %></span></td>
+            <td><%= r.telefono || '-' %></td>
+          </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+<% } %>
+<%- include('partials/footer') %>

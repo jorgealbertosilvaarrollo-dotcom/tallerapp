@@ -1,0 +1,65 @@
+<%- include('../partials/header') %>
+<div class="page-header">
+  <h1>Orden #<%= orden.id %> - <%= orden.placa %></h1>
+  <div class="header-actions">
+    <span class="status status-<%= orden.status %>" style="font-size:1rem;padding:0.5rem 1rem;"><%= orden.status %></span>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-body">
+    <div class="detail-grid">
+      <div><strong>Cliente:</strong> <a href="/clientes/<%= orden.cliente_id %>"><%= orden.cliente_nombre %></a></div>
+      <div><strong>Telefono:</strong> <%= orden.telefono || '-' %></div>
+      <div><strong>Vehiculo:</strong> <%= orden.marca %> <%= orden.modelo %> (<%= orden.año || '-' %>)</div>
+      <div><strong>KM Ingreso:</strong> <%= Number(orden.kilometraje_ingreso || orden.kilometraje_actual).toLocaleString() %> km</div>
+      <div><strong>Ingresado:</strong> <%= new Date(orden.created_at).toLocaleString() %></div>
+      <div><strong>Total estimado:</strong> $<%= Number(orden.total_estimado).toLocaleString() %></div>
+    </div>
+    <% if (orden.descripcion) { %>
+    <div style="margin-top:1rem;padding:1rem;background:#f9fafb;border-radius:8px;">
+      <strong>Descripcion:</strong>
+      <p style="margin-top:0.5rem;white-space:pre-wrap;"><%= orden.descripcion %></p>
+    </div>
+    <% } %>
+  </div>
+</div>
+
+<div class="card" style="margin-top:1.5rem;">
+  <div class="card-header"><h2>Cambiar estado</h2></div>
+  <div class="card-body">
+    <div class="status-flow">
+      <% var statuses = ['recibido', 'diagnostico', 'espera_piezas', 'reparacion', 'listo', 'entregado']; %>
+      <% statuses.forEach(function(s) { %>
+        <form method="POST" action="/ordenes/<%= orden.id %>/status" style="display:inline;">
+          <input type="hidden" name="status" value="<%= s %>">
+          <button type="submit" class="btn <%= s === orden.status ? 'btn-primary' : 'btn-outline' %>"
+                  <%= s === orden.status ? 'disabled' : '' %>><%= s %></button>
+        </form>
+        <% if (s !== 'entregado') { %><span class="flow-arrow">-</span><% } %>
+      <% }) %>
+    </div>
+  </div>
+</div>
+
+<div class="card" style="margin-top:1.5rem;">
+  <div class="card-header"><h2>Editar orden</h2></div>
+  <div class="card-body">
+    <form method="POST" action="/ordenes/<%= orden.id %>/editar">
+      <div class="form-group">
+        <label for="descripcion">Descripcion</label>
+        <textarea id="descripcion" name="descripcion" rows="3"><%= orden.descripcion || '' %></textarea>
+      </div>
+      <div class="form-group">
+        <label for="total_estimado">Total estimado $</label>
+        <input type="number" id="total_estimado" name="total_estimado" step="0.01" value="<%= orden.total_estimado %>">
+      </div>
+      <button type="submit" class="btn btn-primary">Actualizar</button>
+    </form>
+  </div>
+</div>
+
+<form method="POST" action="/ordenes/<%= orden.id %>/eliminar" onsubmit="return confirm('Eliminar esta orden?')" style="margin-top:1rem;">
+  <button type="submit" class="btn btn-danger">Eliminar orden</button>
+</form>
+<%- include('../partials/footer') %>

@@ -1,0 +1,43 @@
+<%- include('../partials/header') %>
+<div class="page-header">
+  <h1>Ordenes de trabajo</h1>
+  <a href="/ordenes/nueva" class="btn btn-primary">+ Nueva Orden</a>
+</div>
+
+<div class="filter-bar">
+  <a href="/ordenes" class="btn btn-sm <%= !statusFiltro ? 'btn-primary' : 'btn-outline' %>">Todas</a>
+  <% ['recibido','diagnostico','espera_piezas','reparacion','listo'].forEach(function(s) { %>
+    <% var count = counts.find(function(c) { return c.status === s; }); %>
+    <a href="/ordenes?status=<%= s %>" class="btn btn-sm <%= statusFiltro === s ? 'btn-primary' : 'btn-outline' %>">
+      <%= s %> <%= count ? '(' + count.count + ')' : '' %>
+    </a>
+  <% }) %>
+</div>
+
+<% if (ordenes.length === 0) { %>
+<div class="card"><div class="card-body" style="text-align:center;padding:3rem;color:#666;">No se encontraron ordenes</div></div>
+<% } else { %>
+<div class="card">
+  <div class="card-body">
+    <div class="table-responsive">
+      <table>
+        <thead><tr><th>#</th><th>Vehiculo</th><th>Cliente</th><th>Status</th><th>Total</th><th>Ingreso</th><th></th></tr></thead>
+        <tbody>
+          <% ordenes.forEach(function(o) { %>
+          <tr class="<%= o.status === 'entregado' ? 'row-muted' : '' %>">
+            <td><%= o.id %></td>
+            <td><strong><%= o.placa %></strong> <%= o.marca %> <%= o.modelo %></td>
+            <td><%= o.cliente_nombre %></td>
+            <td><span class="status status-<%= o.status %>"><%= o.status %></span></td>
+            <td>$<%= Number(o.total_estimado).toLocaleString() %></td>
+            <td><%= new Date(o.created_at).toLocaleDateString() %></td>
+            <td><a href="/ordenes/<%= o.id %>" class="btn btn-sm">Abrir</a></td>
+          </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+<% } %>
+<%- include('../partials/footer') %>
